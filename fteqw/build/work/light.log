@@ -43,7 +43,7 @@ WARNING: entity at (1300 150 560) (info_shot) has targetname "sunset" which is n
 Embree_TraceInit: Embree version: 2.15.0
 Embree_TraceInit:
 	136 sky faces
-	16040 solid faces
+	16039 solid faces
 	0 filtered faces
 	0 shadow-casting skip faces
 SetupLights: 45 initial lights
@@ -68,9 +68,9 @@ lightdatasize: 483546
 Writing plaza.lit
 0 switchable light styles (32 max)
 Writing plaza.bsp as BSP version 29
-19.131 seconds elapsed
+38.568 seconds elapsed
 
 stats:
-0.079059 lights tested, 0.053816 hits per sample point
-9.565035 bounce lights tested, 6.635019 hits per sample point
+0.079123 lights tested, 0.053835 hits per sample point
+9.567428 bounce lights tested, 6.636551 hits per sample point
 0 empty lightmaps

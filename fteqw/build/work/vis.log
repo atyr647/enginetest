@@ -13,7 +13,7 @@ Calculating Full Vis:
 Expanding clusters...
 average leafs visible: 6156
 c_noclip: 0
-c_chains: 46089
+c_chains: 46271
 visdatasize:56538  compressed from 4942368
 Writing plaza.bsp as BSP version 29
-  1.8 seconds elapsed
+  2.7 seconds elapsed

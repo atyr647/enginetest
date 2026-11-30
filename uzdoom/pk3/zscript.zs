@@ -705,11 +705,11 @@ class SC_Director : EventHandler
 		flying = false;
 		if (view >= 0)
 		{
-			static const double vx[] = { -980, -150, 600, -360, -160, -1240, 760, 420 };
-			static const double vy[] = { -600, -250, 520, 300, 1210, 1150, 560, -560 };
-			static const double vz[] = {  96,   58, 140,  70, 340, 330, -76, 70 };
-			static const double vyaw[] = { 30, 65, 220, 300, 250, 205, -88, 120 };
-			static const double vpit[] = { 4, -14, 14, 2, 14, 6, -6, 0 };
+			static const double vx[] = { -980, -150, 600, -360, -160, -1400, 760, 420 };
+			static const double vy[] = { -600, -250, 520, 300, 1210, 1300, 560, -560 };
+			static const double vz[] = {  96,   58, 140,  70, 340, 372, -76, 70 };
+			static const double vyaw[] = { 30, 65, 220, 300, 250, 200, -88, 120 };
+			static const double vpit[] = { 4, -14, 14, 2, 14, 8, -6, 0 };
 			int i = clamp(view, 0, 7);
 			Place((vx[i], vy[i], vz[i]), vyaw[i], vpit[i], false);
 			lastView = view;

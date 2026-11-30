@@ -1,22 +1,29 @@
-2026-11-30 02:04:35 
-2026-11-30 02:04:35 Engine Version: FTE git-30-c781d13
-2026-11-30 02:04:35 execing autoshot.cfg
-2026-11-30 02:04:35 Setting windowed mode 640*360 OpenGL
-2026-11-30 02:04:35 XRandR library not available.
-2026-11-30 02:04:35 VidModeExtension extension not available.
-2026-11-30 02:04:35 GL_VENDOR: Mesa
-2026-11-30 02:04:35 GL_RENDERER: llvmpipe (LLVM 20.1.2, 256 bits)
-2026-11-30 02:04:35 GL_VERSION: 4.5 (Compatibility Profile) Mesa 25.2.8-0ubuntu0.24.04.5
-2026-11-30 02:04:35 Unable to explicitly disable vsync
-2026-11-30 02:04:35 OpenGL renderer initialized
-2026-11-30 02:04:35 ------- FTE Showcase Initialized -------
-2026-11-30 02:04:35 client Player connected
-2026-11-30 02:04:35 
-2026-11-30 02:04:35 
-2026-11-30 02:04:35 ???????????????????
-2026-11-30 02:04:35 
-2026-11-30 02:04:35 FTEQW engine showcase - hilltop plaza at dusk
-2026-11-30 02:04:35 showcase: 36 scene entities, 19 campath points
-2026-11-30 02:04:39 Wrote $basedir/showcase/screenshots/nosun_fountain.png
-2026-11-30 02:04:39 Server ended
-2026-11-30 02:04:39 Client "Player" removed
+2026-11-30 02:34:23 
+2026-11-30 02:34:23 Engine Version: FTE git-30-c781d13
+2026-11-30 02:34:23 execing autoshot.cfg
+2026-11-30 02:34:23 Setting windowed mode 1280*720 OpenGL
+2026-11-30 02:34:23 XRandR library not available.
+2026-11-30 02:34:23 VidModeExtension extension not available.
+2026-11-30 02:34:24 GL_VENDOR: Mesa
+2026-11-30 02:34:24 GL_RENDERER: llvmpipe (LLVM 20.1.2, 256 bits)
+2026-11-30 02:34:24 GL_VERSION: 4.5 (Compatibility Profile) Mesa 25.2.8-0ubuntu0.24.04.5
+2026-11-30 02:34:24 Unable to explicitly disable vsync
+2026-11-30 02:34:24 OpenGL renderer initialized
+2026-11-30 02:34:24 ------- FTE Showcase Initialized -------
+2026-11-30 02:34:24 client Player connected
+2026-11-30 02:34:24 
+2026-11-30 02:34:24 
+2026-11-30 02:34:24 ???????????????????
+2026-11-30 02:34:24 
+2026-11-30 02:34:24 FTEQW engine showcase - hilltop plaza at dusk
+2026-11-30 02:34:24 showcase: 36 scene entities, 19 campath points
+2026-11-30 02:34:33 Wrote $basedir/showcase/screenshots/plaza.png
+2026-11-30 02:34:39 Wrote $basedir/showcase/screenshots/water.png
+2026-11-30 02:34:48 Wrote $basedir/showcase/screenshots/bridge.png
+2026-11-30 02:34:56 Wrote $basedir/showcase/screenshots/wallwalk.png
+2026-11-30 02:35:02 Wrote $basedir/showcase/screenshots/arcade.png
+2026-11-30 02:35:11 Wrote $basedir/showcase/screenshots/overview.png
+2026-11-30 02:35:18 Wrote $basedir/showcase/screenshots/fountain.png
+2026-11-30 02:35:24 Wrote $basedir/showcase/screenshots/sunset.png
+2026-11-30 02:35:26 Server ended
+2026-11-30 02:35:26 Client "Player" removed

@@ -17,19 +17,19 @@ Processing hull 0...
          5332 planes
 ---- CSGFaces ----
         19189 brushfaces
-        17466 csgfaces
-        25795 mergedfaces
+        17464 csgfaces
+        25791 mergedfaces
 ---- SolidBSP ----
-        14874 split nodes
+        14872 split nodes
            48 solid leafs
          9128 empty leafs
            51 water leafs
-         5648 detail leafs
+         5646 detail leafs
             0 detail illusionary leafs
             0 detail fence leafs
             0 illusionary visblocker leafs
-        47327 leaffaces
-        40656 nodefaces
+        47315 leaffaces
+        40644 nodefaces
 ---- Portalize ----
 *** WARNING 12: New portal was clipped away in CutNodePortals_r near (-40.000 412.999 384.000)
 *** WARNING 12: New portal was clipped away in CutNodePortals_r near (-378.506 295.050 24.000)
@@ -38,13 +38,13 @@ Processing hull 0...
 *** WARNING 12: New portal was clipped away in CutNodePortals_r near (487.890 -208.000 30.000)
 *** WARNING 12: New portal was clipped away in CutNodePortals_r near (415.038 -308.272 0.000)
 *** WARNING 12: New portal was clipped away in CutNodePortals_r near (-23.420 -356.683 184.813)
-        14827 vis leafs
-        14827 vis clusters
-        47789 vis portals
+        14825 vis leafs
+        14825 vis clusters
+        47798 vis portals
 ---- FillOutside ----
            70 outleafs
 ---- MergeAll ----
-        25996 mergefaces
+        25994 mergefaces
 ---- SolidBSP ----
         10395 split nodes
           109 solid leafs
@@ -55,7 +55,7 @@ Processing hull 0...
             0 detail fence leafs
             0 illusionary visblocker leafs
         37532 leaffaces
-        31129 nodefaces
+        31127 nodefaces
 ---- Portalize ----
          6288 vis leafs
           114 vis clusters
@@ -63,7 +63,7 @@ Processing hull 0...
 ---- Tjunc ----
         19509 world edges
         59532 edge points
-        24123 edges added by tjunctions
+        24119 edges added by tjunctions
             8 faces added by tjunctions
 ---- MakeFaceEdges ----
 ---- GrowRegions ----
@@ -73,12 +73,12 @@ Processing hull 1...
 *** WARNING 08: Point (-174.371 488.023 231.448) off plane by -0.0001
 *** WARNING 08: Point (-174.414 488.040 229.949) off plane by -0.0001
 *** WARNING 08: Point (-174.414 488.040 173.949) off plane by -0.0001
-*** WARNING 08: Point (439.665 247.009 192.253) off plane by 0.0002
-*** WARNING 08: Point (439.665 247.009 248.253) off plane by 0.0002
-*** WARNING 08: Point (439.549 247.054 249.747) off plane by 0.0002
-*** WARNING 08: Point (234.883 327.388 231.446) off plane by 0.0001
-*** WARNING 08: Point (234.883 327.388 175.446) off plane by 0.0001
-*** WARNING 08: Point (234.999 327.342 173.951) off plane by 0.0001
+*** WARNING 08: Point (439.665 247.009 192.253) off plane by -0.0002
+*** WARNING 08: Point (439.665 247.009 248.253) off plane by -0.0002
+*** WARNING 08: Point (439.549 247.054 249.747) off plane by -0.0002
+*** WARNING 08: Point (234.883 327.388 231.446) off plane by -0.0001
+*** WARNING 08: Point (234.883 327.388 175.446) off plane by -0.0001
+*** WARNING 08: Point (234.999 327.342 173.951) off plane by -0.0001
 *** WARNING 22: Healing degenerate edge (0.000058) at (644.195 166.729 274.745)
 *** WARNING 08: Point (439.529 247.062 193.745) off plane by 0.0002
 *** WARNING 08: Point (644.353 166.667 218.764) off plane by 0.0002
@@ -106,12 +106,12 @@ Processing hull 2...
 *** WARNING 08: Point (-158.371 504.023 231.448) off plane by -0.0001
 *** WARNING 08: Point (-158.414 504.040 229.949) off plane by -0.0001
 *** WARNING 08: Point (-158.414 504.040 141.949) off plane by -0.0001
-*** WARNING 08: Point (455.665 263.009 160.253) off plane by 0.0002
-*** WARNING 08: Point (455.665 263.009 248.253) off plane by 0.0002
-*** WARNING 08: Point (455.549 263.054 249.747) off plane by 0.0002
-*** WARNING 08: Point (250.883 343.388 231.446) off plane by 0.0001
-*** WARNING 08: Point (250.883 343.388 143.446) off plane by 0.0001
-*** WARNING 08: Point (250.999 343.342 141.951) off plane by 0.0001
+*** WARNING 08: Point (455.665 263.009 160.253) off plane by -0.0002
+*** WARNING 08: Point (455.665 263.009 248.253) off plane by -0.0002
+*** WARNING 08: Point (455.549 263.054 249.747) off plane by -0.0002
+*** WARNING 08: Point (250.883 343.388 231.446) off plane by -0.0001
+*** WARNING 08: Point (250.883 343.388 143.446) off plane by -0.0001
+*** WARNING 08: Point (250.999 343.342 141.951) off plane by -0.0001
 *** WARNING 22: Healing degenerate edge (0.000091) at (660.195 182.729 274.745)
 *** WARNING 08: Point (455.528 263.062 161.745) off plane by 0.0002
 *** WARNING 08: Point (660.353 182.667 186.764) off plane by 0.0002
@@ -131,6 +131,7 @@ Processing hull 2...
 *** WARNING 08: Point (660.124 -362.746 263.256) off plane by 0.0002
 *** WARNING 08: Point (660.124 -362.746 175.256) off plane by 0.0002
 *** WARNING 12: New portal was clipped away in CutNodePortals_r near (455.665 197.604 160.255)
+*** WARNING 12: New portal was clipped away in CutNodePortals_r near (455.141 197.612 160.255)
 *** WARNING 12: New portal was clipped away in CutNodePortals_r near (413.242 235.533 24.000)
 *** WARNING 12: New portal was clipped away in CutNodePortals_r near (-158.414 504.040 142.424)
 *** WARNING 12: New portal was clipped away in CutNodePortals_r near (-208.000 504.040 141.951)
@@ -141,20 +142,20 @@ Processing hull 2...
 *** WARNING 12: New portal was clipped away in CutNodePortals_r near (-465.447 274.535 24.000)
 ---- WriteBSPFile ----
 Wrote plaza.bsp
-        13888 planes           277760
+        13883 planes           277660
         20305 vertexes         243660
         10384 nodes            249216
          2669 texinfo          106760
-        16202 faces            324040
-        32747 clipnodes        261976
+        16201 faces            324020
+        32718 clipnodes        261744
          6289 leafs            176092
         20304 marksurfaces      40608
-        73790 surfedges        295160
-        36991 edges            147964
+        73785 surfedges        295140
+        36987 edges            147948
            23 textures           1016
               lightdata             0
               visdata               0
               entdata           11884
 
-1.617 seconds elapsed
-Peak memory usage: 188076644 (179.4M)
+2.906 seconds elapsed
+Peak memory usage: 188009420 (179.3M)
