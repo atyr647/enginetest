@@ -3,7 +3,7 @@
 #
 #   ./build.sh            full build into build/showcase (+ build/default.fmf)
 #   ./build.sh --pk3      additionally pack build/showcase.pk3 (assets + progs)
-#   ./build.sh --quick    skip texture/sky regeneration if they already exist
+#   ./build.sh --quick    skip photo material/sky regeneration if they already exist
 #
 # Tool locations can be overridden with env vars:
 #   FTEQCC   (default /tmp/eng/fte/fteqcc64)
@@ -44,27 +44,19 @@ protocolname "FTE-Showcase"
 basegame showcase
 EOF
 
-step "procedural map"
+step "map geometry"
 "$PY" "$HERE/tools/gen_map.py" --out "$W"
 
-if [[ $QUICK -eq 0 || ! -f "$G/textures/cobble.png" ]]; then
-  step "procedural textures"
-  "$PY" "$HERE/tools/gen_textures.py" --out "$G" --qbsptex "$W"
-fi
-if [[ $QUICK -eq 0 || ! -f "$G/gfx/env/dusk_up.png" ]]; then
-  step "procedural sky"
-  "$PY" "$HERE/tools/gen_sky.py" --out "$G"
+if [[ $QUICK -eq 0 || ! -f "$G/textures/cobble.png" || ! -f "$W/textures/cobble.png" ]]; then
+  step "CC0 photo materials, model skins and HDRI skybox (Poly Haven)"
+  "$PY" "$HERE/tools/cc0_textures.py" --out "$G" --qbsptex "$W" --credits "$HERE/CREDITS-CC0.md"
 fi
 
-step "procedural particle sprites"
+step "particle sprites"
 "$PY" "$HERE/tools/gen_fx.py" --out "$G"
 
-step "procedural IQM models"
-if [[ $QUICK -eq 1 && -f "$G/models/barrel_wood.png" ]]; then
-  "$PY" "$HERE/tools/gen_models.py" --out "$G" --notex
-else
-  "$PY" "$HERE/tools/gen_models.py" --out "$G"
-fi
+step "IQM models (geometry/animation; skins come from cc0_textures.py)"
+"$PY" "$HERE/tools/gen_models.py" --out "$G" --notex
 
 step "qbsp texture wad"
 "$PY" "$HERE/tools/make_wad.py" --src "$W/textures" --out "$W/showcase.wad"

@@ -3,33 +3,33 @@ Input file: plaza.map
 Output file: plaza.bsp
 
 ---- LoadMapFile ----
-        19189 faces
-         3549 brushes
+        19195 faces
+         3550 brushes
           112 entities
            22 unique texnames
-         2806 texinfo
+         2802 texinfo
 
 Opened WAD: /home/runner/work/enginetest/enginetest/fteqw/build/work/showcase.wad
 Processing hull 0...
 ---- Brush_LoadEntity ----
-           31 brushes
+           32 brushes
          3518 detail
-         5332 planes
+         5328 planes
 ---- CSGFaces ----
-        19189 brushfaces
-        17464 csgfaces
-        25791 mergedfaces
+        19195 brushfaces
+        17688 csgfaces
+        26115 mergedfaces
 ---- SolidBSP ----
-        14872 split nodes
+        14851 split nodes
            48 solid leafs
-         9128 empty leafs
-           51 water leafs
-         5646 detail leafs
+         7910 empty leafs
+         1246 water leafs
+         5648 detail leafs
             0 detail illusionary leafs
             0 detail fence leafs
             0 illusionary visblocker leafs
-        47315 leaffaces
-        40644 nodefaces
+        47925 leaffaces
+        40656 nodefaces
 ---- Portalize ----
 *** WARNING 12: New portal was clipped away in CutNodePortals_r near (-40.000 412.999 384.000)
 *** WARNING 12: New portal was clipped away in CutNodePortals_r near (-378.506 295.050 24.000)
@@ -38,32 +38,32 @@ Processing hull 0...
 *** WARNING 12: New portal was clipped away in CutNodePortals_r near (487.890 -208.000 30.000)
 *** WARNING 12: New portal was clipped away in CutNodePortals_r near (415.038 -308.272 0.000)
 *** WARNING 12: New portal was clipped away in CutNodePortals_r near (-23.420 -356.683 184.813)
-        14825 vis leafs
-        14825 vis clusters
-        47798 vis portals
+        14804 vis leafs
+        14804 vis clusters
+        47551 vis portals
 ---- FillOutside ----
-           70 outleafs
+           74 outleafs
 ---- MergeAll ----
-        25994 mergefaces
+        26294 mergefaces
 ---- SolidBSP ----
-        10395 split nodes
-          109 solid leafs
-         6238 empty leafs
-           50 water leafs
-         3999 detail leafs
+        10309 split nodes
+          113 solid leafs
+         5162 empty leafs
+         1102 water leafs
+         3933 detail leafs
             0 detail illusionary leafs
             0 detail fence leafs
             0 illusionary visblocker leafs
-        37532 leaffaces
-        31127 nodefaces
+        37888 leaffaces
+        31075 nodefaces
 ---- Portalize ----
-         6288 vis leafs
-          114 vis clusters
-          350 vis portals
+         6264 vis leafs
+          128 vis clusters
+          394 vis portals
 ---- Tjunc ----
-        19509 world edges
-        59532 edge points
-        24119 edges added by tjunctions
+        19419 world edges
+        59407 edge points
+        24319 edges added by tjunctions
             8 faces added by tjunctions
 ---- MakeFaceEdges ----
 ---- GrowRegions ----
@@ -73,12 +73,12 @@ Processing hull 1...
 *** WARNING 08: Point (-174.371 488.023 231.448) off plane by -0.0001
 *** WARNING 08: Point (-174.414 488.040 229.949) off plane by -0.0001
 *** WARNING 08: Point (-174.414 488.040 173.949) off plane by -0.0001
-*** WARNING 08: Point (439.665 247.009 192.253) off plane by -0.0002
-*** WARNING 08: Point (439.665 247.009 248.253) off plane by -0.0002
-*** WARNING 08: Point (439.549 247.054 249.747) off plane by -0.0002
-*** WARNING 08: Point (234.883 327.388 231.446) off plane by -0.0001
-*** WARNING 08: Point (234.883 327.388 175.446) off plane by -0.0001
-*** WARNING 08: Point (234.999 327.342 173.951) off plane by -0.0001
+*** WARNING 08: Point (439.665 247.009 192.253) off plane by 0.0002
+*** WARNING 08: Point (439.665 247.009 248.253) off plane by 0.0002
+*** WARNING 08: Point (439.549 247.054 249.747) off plane by 0.0002
+*** WARNING 08: Point (234.883 327.388 231.446) off plane by 0.0001
+*** WARNING 08: Point (234.883 327.388 175.446) off plane by 0.0001
+*** WARNING 08: Point (234.999 327.342 173.951) off plane by 0.0001
 *** WARNING 22: Healing degenerate edge (0.000058) at (644.195 166.729 274.745)
 *** WARNING 08: Point (439.529 247.062 193.745) off plane by 0.0002
 *** WARNING 08: Point (644.353 166.667 218.764) off plane by 0.0002
@@ -106,12 +106,12 @@ Processing hull 2...
 *** WARNING 08: Point (-158.371 504.023 231.448) off plane by -0.0001
 *** WARNING 08: Point (-158.414 504.040 229.949) off plane by -0.0001
 *** WARNING 08: Point (-158.414 504.040 141.949) off plane by -0.0001
-*** WARNING 08: Point (455.665 263.009 160.253) off plane by -0.0002
-*** WARNING 08: Point (455.665 263.009 248.253) off plane by -0.0002
-*** WARNING 08: Point (455.549 263.054 249.747) off plane by -0.0002
-*** WARNING 08: Point (250.883 343.388 231.446) off plane by -0.0001
-*** WARNING 08: Point (250.883 343.388 143.446) off plane by -0.0001
-*** WARNING 08: Point (250.999 343.342 141.951) off plane by -0.0001
+*** WARNING 08: Point (455.665 263.009 160.253) off plane by 0.0002
+*** WARNING 08: Point (455.665 263.009 248.253) off plane by 0.0002
+*** WARNING 08: Point (455.549 263.054 249.747) off plane by 0.0002
+*** WARNING 08: Point (250.883 343.388 231.446) off plane by 0.0001
+*** WARNING 08: Point (250.883 343.388 143.446) off plane by 0.0001
+*** WARNING 08: Point (250.999 343.342 141.951) off plane by 0.0001
 *** WARNING 22: Healing degenerate edge (0.000091) at (660.195 182.729 274.745)
 *** WARNING 08: Point (455.528 263.062 161.745) off plane by 0.0002
 *** WARNING 08: Point (660.353 182.667 186.764) off plane by 0.0002
@@ -131,7 +131,6 @@ Processing hull 2...
 *** WARNING 08: Point (660.124 -362.746 263.256) off plane by 0.0002
 *** WARNING 08: Point (660.124 -362.746 175.256) off plane by 0.0002
 *** WARNING 12: New portal was clipped away in CutNodePortals_r near (455.665 197.604 160.255)
-*** WARNING 12: New portal was clipped away in CutNodePortals_r near (455.141 197.612 160.255)
 *** WARNING 12: New portal was clipped away in CutNodePortals_r near (413.242 235.533 24.000)
 *** WARNING 12: New portal was clipped away in CutNodePortals_r near (-158.414 504.040 142.424)
 *** WARNING 12: New portal was clipped away in CutNodePortals_r near (-208.000 504.040 141.951)
@@ -142,20 +141,20 @@ Processing hull 2...
 *** WARNING 12: New portal was clipped away in CutNodePortals_r near (-465.447 274.535 24.000)
 ---- WriteBSPFile ----
 Wrote plaza.bsp
-        13883 planes           277660
-        20305 vertexes         243660
-        10384 nodes            249216
-         2669 texinfo          106760
-        16201 faces            324020
-        32718 clipnodes        261744
-         6289 leafs            176092
-        20304 marksurfaces      40608
-        73785 surfedges        295140
-        36987 edges            147948
+        13991 planes           279820
+        20260 vertexes         243120
+        10298 nodes            247152
+         2666 texinfo          106640
+        16259 faces            325180
+        32612 clipnodes        260896
+         6265 leafs            175420
+        20850 marksurfaces      41700
+        74262 surfedges        297048
+        37227 edges            148908
            23 textures           1016
               lightdata             0
               visdata               0
               entdata           11884
 
-2.906 seconds elapsed
-Peak memory usage: 188009420 (179.3M)
+1.524 seconds elapsed
+Peak memory usage: 188568208 (179.8M)

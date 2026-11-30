@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Procedural IQM props for the FTE showcase (all original work).
 
-Writes <gamedir>/models/{barrel,banner,tree,armillary,figure,lantern}.iqm plus their
-material textures (albedo, _norm with height in alpha, _gloss, optional _luma).
+Writes <gamedir>/models/{barrel,banner,tree,armillary,figure,lantern}.iqm.  Their skins
+are CC0 photo materials written by cc0_textures.py.
 Animated models: figure (idle breathing / weight shift / head turns), banner (skeletal
 cloth wave), tree (wind sway), armillary (rotating rings).
 """
@@ -10,7 +10,6 @@ import argparse
 import math
 import os
 import numpy as np
-from PIL import Image
 import proc as P
 import iqm
 from iqm import quat_axis, quat_mul, QID
@@ -19,216 +18,6 @@ TAU = 2 * math.pi
 OUT = "."
 
 
-# ------------------------------------------------------------------ textures
-def write_mat(name, alb, h, gloss, strength, luma=None, alpha=None, spec=None):
-    d = os.path.join(OUT, "models")
-    os.makedirs(d, exist_ok=True)
-    h = (h - h.min()) / max(1e-6, h.max() - h.min())
-    if alpha is None:
-        P.save_rgb(os.path.join(d, name + ".png"), alb)
-    else:
-        P.save_rgba(os.path.join(d, name + ".png"), alb, alpha)
-    nrm = P.normal_from_height(h, strength)
-    P.save_rgba(os.path.join(d, name + "_norm.png"), nrm * 0.5 + 0.5, h)
-    if spec is None:
-        spec = np.dstack([gloss * 0.3] * 3)
-    P.save_rgba(os.path.join(d, name + "_gloss.png"), spec, gloss)
-    if luma is not None:
-        P.save_rgb(os.path.join(d, name + "_luma.png"), luma)
-
-
-def wood(size, seed, stretch=18, dark=(0.17, 0.10, 0.05), light=(0.42, 0.28, 0.15)):
-    n = P.fbm(size, 4, 6, seed)
-    yy, xx = np.mgrid[0:size, 0:size] / size
-    rings = np.sin((xx * stretch + n * 5.0) * TAU) * 0.5 + 0.5
-    fibre = P.value_noise(size, 128, seed + 3)
-    fibre = P.blur(np.repeat(fibre[:1, :], size, 0) * 0.6 + fibre * 0.4, 1)
-    alb = P.lerp(np.array(dark), np.array(light), rings * 0.55 + fibre * 0.45)
-    return alb, rings, fibre
-
-
-def tex_barrel():
-    S = 512
-    alb, rings, fibre = wood(S, 31, 22)
-    xx = np.mgrid[0:S, 0:S][1] / S
-    nst = 6
-    sx = (xx * nst) % 1.0
-    gap = P.smoothstep(0.0, 0.03, np.minimum(sx, 1 - sx))
-    r = P.rng(5)
-    shade = r.uniform(0.75, 1.2, nst)[np.floor(xx * nst).astype(int) % nst]
-    grime = P.fbm(S, 4, 5, 77)
-    alb = alb * shade[..., None] * (0.3 + 0.7 * gap[..., None]) * (0.75 + 0.35 * grime[..., None])
-    h = gap * (0.75 + 0.15 * rings + 0.1 * fibre)
-    write_mat("barrel_wood", alb, h, 0.15 + 0.25 * gap * rings, 5.0)
-    n = P.fbm(256, 8, 6, 12)
-    rust = P.smoothstep(0.45, 0.75, P.fbm(256, 4, 6, 13))
-    hammer = P.voronoi(256, 14, 14)[0]
-    alb = P.lerp(np.array([0.10, 0.10, 0.11]), np.array([0.26, 0.25, 0.24]), n)
-    alb = P.lerp(alb, np.array([0.40, 0.19, 0.08]), rust)
-    gloss = 0.85 * (1 - rust) + 0.1
-    spec = P.lerp(np.array([0.75, 0.75, 0.78]), np.array([0.08, 0.06, 0.05]), rust)
-    write_mat("iron_band", alb, 0.6 + 0.3 * hammer - 0.2 * rust, gloss, 3.0, spec=spec)
-
-
-def tex_banner():
-    W, H = 256, 640
-    yy, xx = np.mgrid[0:H, 0:W]
-    u = xx / W
-    v = yy / H
-    weave = (np.sin(xx * math.pi * 0.9) * np.sin(yy * math.pi * 0.9)) * 0.5 + 0.5
-    n = P.fbm(H, 4, 5, 90)[:, :W]
-    field = np.array([0.42, 0.04, 0.05])
-    gold = np.array([0.92, 0.68, 0.22])
-    col = np.ones((H, W, 3)) * field
-    border = (np.minimum(u, 1 - u) < 0.07) | (v < 0.04)
-    col[border] = gold
-    inner = (np.abs(np.minimum(u, 1 - u) - 0.095) < 0.008)
-    col[inner & (v > 0.06)] = gold * 0.9
-    # emblem: sun disc with rays above a chevron
-    cx, cy = 0.5, 0.33
-    du = (u - cx)
-    dv = (v - cy) * H / W
-    rr = np.sqrt(du * du + dv * dv)
-    ang = np.arctan2(dv, du)
-    rays = (rr < 0.30) & (np.cos(ang * 12) > 0.55) & (rr > 0.18)
-    disc = rr < 0.16
-    ring = np.abs(rr - 0.16) < 0.012
-    col[rays | disc] = gold
-    col[ring] = gold * 0.6
-    face = (rr < 0.09)
-    col[face] = gold * 1.05
-    chev = np.abs(np.abs(u - 0.5) * 0.9 - (v - 0.58)) < 0.045
-    col[chev & (v > 0.5) & (v < 0.92)] = gold
-    shade = (0.82 + 0.22 * weave[..., None]) * (0.85 + 0.2 * n[..., None])
-    alb = col * shade
-    isgold = (np.abs(col - gold).sum(-1) < 0.3) | (np.abs(col - gold * 0.6).sum(-1) < 0.3)
-    h = 0.4 + 0.3 * weave + 0.3 * isgold
-    gloss = np.where(isgold, 0.55, 0.12)
-    spec = np.where(isgold[..., None], gold * 0.6, 0.06)
-    d = os.path.join(OUT, "models")
-    os.makedirs(d, exist_ok=True)
-    hh = (h - h.min()) / (h.max() - h.min())
-    P.save_rgb(os.path.join(d, "banner_cloth.png"), alb)
-    P.save_rgba(os.path.join(d, "banner_cloth_norm.png"), P.normal_from_height(hh, 2.0) * 0.5 + 0.5, hh)
-    P.save_rgba(os.path.join(d, "banner_cloth_gloss.png"), spec * np.ones((H, W, 3)), gloss)
-
-
-def tex_tree():
-    S = 512
-    yy, xx = np.mgrid[0:S, 0:S] / S
-    n = P.fbm(S, 4, 6, 41)
-    ridges = P.ridged(S, 8, 5, 42)
-    stretch = np.abs(np.sin((xx * 10 + n * 1.5) * math.pi))
-    furrow = P.smoothstep(0.0, 0.5, stretch)
-    alb = P.lerp(np.array([0.10, 0.08, 0.06]), np.array([0.36, 0.30, 0.24]), furrow * 0.7 + ridges * 0.3)
-    moss = P.smoothstep(0.6, 0.8, P.fbm(S, 4, 5, 43)) * (1 - furrow)
-    alb = P.lerp(alb, np.array([0.22, 0.30, 0.10]), moss * 0.6)
-    write_mat("tree_bark", alb, furrow * 0.7 + ridges * 0.3, 0.1 + 0.1 * furrow, 8.0)
-    # leaf atlas (RGBA, alpha-tested)
-    L = 512
-    img = np.zeros((L, L, 3))
-    a = np.zeros((L, L))
-    hgt = np.zeros((L, L))
-    r = P.rng(44)
-    yy, xx = np.mgrid[0:L, 0:L].astype(float)
-    for i in range(260):
-        cx, cy = r.uniform(30, L - 30, 2)
-        dist = math.hypot(cx - L / 2, cy - L / 2) / (L / 2)
-        if dist > 0.95 and r.random() < 0.8:
-            continue
-        ang = r.uniform(0, TAU)
-        ln = r.uniform(26, 46) * (1.15 - 0.4 * dist)
-        wd = ln * r.uniform(0.38, 0.5)
-        dx, dy = xx - cx, yy - cy
-        lx = dx * math.cos(ang) + dy * math.sin(ang)
-        ly = -dx * math.sin(ang) + dy * math.cos(ang)
-        t = lx / ln
-        shape = (t > -0.5) & (t < 0.5)
-        half = wd * 0.5 * np.sqrt(np.clip(1 - (2 * t) ** 2, 0, 1)) * (1 - 0.25 * (t + 0.5))
-        m = shape & (np.abs(ly) < half)
-        vein = np.exp(-(ly / 1.4) ** 2) * 0.25
-        base = np.array([0.10, 0.20, 0.04]) * r.uniform(0.7, 1.3) + np.array([0.08, 0.06, 0.0]) * r.random()
-        if r.random() < 0.15:
-            base = np.array([0.40, 0.28, 0.06])  # a few autumn leaves
-        shade = 0.75 + 0.5 * (lx / ln + 0.5) * 0.5 + (1 - dist) * 0.25
-        c = base[None, None, :] * (shade + vein)[..., None]
-        img = np.where(m[..., None], c, img)
-        hgt = np.where(m, 0.5 + 0.5 * np.sqrt(np.clip(1 - (ly / np.maximum(half, 1e-3)) ** 2, 0, 1)) - vein, hgt)
-        a = np.where(m, 1.0, a)
-    # twigs
-    for i in range(10):
-        ang = r.uniform(0, TAU)
-        for s in np.linspace(0, L * 0.45, 200):
-            x = int(L / 2 + math.cos(ang) * s)
-            y = int(L / 2 + math.sin(ang) * s)
-            if 0 <= x < L - 2 and 0 <= y < L - 2 and a[y, x] < 0.5:
-                img[y:y + 2, x:x + 2] = (0.16, 0.11, 0.07)
-                a[y:y + 2, x:x + 2] = 1.0
-    write_mat("tree_leaves", img, hgt, 0.25 * a, 2.0, alpha=a)
-
-
-def tex_bronze():
-    S = 512
-    n = P.fbm(S, 4, 6, 51)
-    pat = P.smoothstep(0.5, 0.72, P.fbm(S, 8, 6, 52))
-    alb = P.lerp(np.array([0.55, 0.36, 0.16]), np.array([0.18, 0.42, 0.34]), pat) * (0.8 + 0.3 * n[..., None])
-    gloss = 0.85 * (1 - pat) + 0.1
-    spec = P.lerp(np.array([1.0, 0.72, 0.42]), np.array([0.12, 0.18, 0.15]), pat)
-    write_mat("armillary_bronze", alb, 0.6 + 0.2 * n - 0.2 * pat, gloss, 2.0, spec=spec)
-    yy, xx = np.mgrid[0:S, 0:S] / S
-    lines = (np.abs(((xx * 24) % 1.0) - 0.5) > 0.47) | (np.abs(((yy * 12) % 1.0) - 0.5) > 0.47)
-    alb = np.ones((S, S, 3)) * np.array([0.85, 0.62, 0.22]) * (0.8 + 0.3 * n[..., None])
-    alb[lines] *= 0.45
-    write_mat("armillary_gold", alb, 1.0 - lines * 0.5, np.full((S, S), 0.9), 2.0,
-              spec=np.ones((S, S, 3)) * np.array([1.0, 0.8, 0.45]))
-
-
-def tex_figure():
-    S = 512
-    yy, xx = np.mgrid[0:S, 0:S]
-    weave = (np.sin(xx * math.pi * 0.5) * np.sin(yy * math.pi * 0.5)) * 0.5 + 0.5
-    n = P.fbm(S, 4, 6, 61)
-    folds = P.fbm(S, 8, 3, 62)
-    fold = np.sin((xx / S * 14 + folds * 2.5) * math.pi) * 0.5 + 0.5
-    dirt = P.smoothstep(0.75, 1.0, yy / S) * (0.5 + 0.5 * n)
-    alb = P.lerp(np.array([0.10, 0.15, 0.20]), np.array([0.22, 0.30, 0.38]), n * 0.5 + fold * 0.5)
-    alb = alb * (0.85 + 0.2 * weave[..., None])
-    alb = P.lerp(alb, np.array([0.18, 0.14, 0.10]), dirt * 0.6)
-    trim = (yy / S > 0.93) & (yy / S < 0.97)
-    alb[trim] = np.array([0.60, 0.45, 0.15]) * (0.8 + 0.3 * weave[trim][..., None])
-    write_mat("figure_cloth", alb, fold * 0.6 + weave * 0.2 + n * 0.2, 0.12 + 0.05 * weave, 5.0)
-    alb = P.lerp(np.array([0.36, 0.17, 0.08]), np.array([0.52, 0.26, 0.12]), n)
-    write_mat("figure_cloak", alb * (0.85 + 0.2 * weave[..., None]), fold * 0.7 + weave * 0.3, 0.1 + 0.05 * weave, 5.0)
-    S2 = 256
-    n2 = P.fbm(S2, 8, 5, 63)
-    alb = P.lerp(np.array([0.62, 0.42, 0.32]), np.array([0.80, 0.58, 0.46]), n2)
-    write_mat("figure_skin", alb, n2 * 0.3, 0.25 + 0.1 * n2, 1.0)
-    alb = P.lerp(np.array([0.16, 0.09, 0.05]), np.array([0.32, 0.20, 0.10]), n2)
-    write_mat("figure_leather", alb, n2, 0.3 + 0.3 * n2, 3.0)
-
-
-def tex_lantern():
-    W, H = 256, 256
-    yy, xx = np.mgrid[0:H, 0:W] / np.array([H, W])[:, None, None]
-    ribs = np.abs(((yy * 7) % 1.0) - 0.5) > 0.46
-    seams = np.abs(((xx * 8) % 1.0) - 0.5) > 0.485
-    n = P.fbm(256, 8, 5, 71)
-    paper = np.ones((H, W, 3)) * np.array([1.0, 0.95, 0.85]) * (0.88 + 0.12 * n[..., None])
-    # brighter in the middle band (the candle inside)
-    glow = np.exp(-((yy - 0.55) / 0.32) ** 2)
-    paper *= (0.65 + 0.35 * glow)[..., None]
-    paper[ribs] *= 0.45
-    paper[seams] *= 0.7
-    # painted motif band
-    motif = (np.abs(yy - 0.5) < 0.06) & (np.sin(xx * TAU * 8) > 0.3)
-    paper[motif] *= 0.55
-    d = os.path.join(OUT, "models")
-    P.save_rgb(os.path.join(d, "lantern_paper.png"), paper)
-    alb, rings, fibre = wood(128, 72, 6)
-    write_mat("lantern_wood", alb, rings * 0.5 + fibre * 0.5, 0.2 * rings, 2.0)
-
-
-# ------------------------------------------------------------------ geometry kit
 def lathe(m, profile, seg, jw, urep=1.0, a0=0.0, a1=TAU, center=(0, 0, 0), vscale=None, flip=False, vofs=0.0):
     """Surface of revolution around +z. profile: [(r, z)] bottom->top."""
     pr = np.array(profile, float)
@@ -776,17 +565,10 @@ def main():
     global OUT
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True, help="game dir")
-    ap.add_argument("--notex", action="store_true", help="skip texture generation")
+    ap.add_argument("--notex", action="store_true", help="accepted for compatibility; skins come from cc0_textures.py")
     a = ap.parse_args()
     OUT = a.out
     os.makedirs(os.path.join(OUT, "models"), exist_ok=True)
-    if not a.notex:
-        tex_barrel()
-        tex_banner()
-        tex_tree()
-        tex_bronze()
-        tex_figure()
-        tex_lantern()
     model_barrel()
     model_lantern()
     model_banner()

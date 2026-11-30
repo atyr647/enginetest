@@ -14,7 +14,7 @@ from mapkit import box, prism, hull, ngon, ring_segments, beam
 M = K.MapWriter()
 DETAIL = []      # func_detail brushes (do not split the BSP)
 RTLIGHTS = []    # lines for the .rtlights file
-SUN_YAW, SUN_ELEV = 200.0, 9.0  # must match gen_sky.py
+SUN_YAW, SUN_ELEV = 200.0, 9.0  # cc0_textures.py rotates the HDRI sun onto SUN_YAW
 
 
 def T(name, tile=128.0, mode=None):
@@ -112,7 +112,7 @@ def terrain_height(x, y):
     base = -96.0 - drop * (380.0 + 520.0 * west)
     r = max(abs(x), abs(y))
     ring = max(0.0, (r - 2300.0) / 1200.0)
-    hills = ring * ring * (900.0 - 650.0 * west)
+    hills = ring * ring * (900.0 - 900.0 * west)  # west stays low: lake basin open to the horizon
     n = noise2(x, y) * (40.0 + 90.0 * min(1.0, d / 800.0))
     return base + hills + n
 
@@ -152,6 +152,15 @@ def build_terrain(extent=3520, cell=192):
                 DETAIL.append(hull(pts, tex))
                 count += 1
     return count
+
+
+LAKE_Z = -760  # surface of the sunset-side lake (flush with the skybox's mirrored lake horizon)
+
+
+def build_lake(e=3584, zb=-1400, x1=-820):
+    """Reflective lake filling the low western basin out to the sky wall; terrain above
+    LAKE_Z along x1 hides the brush's east edge (it becomes the shoreline)."""
+    M.add(box(-e, -e, zb, x1, e, LAKE_Z, WATER))
 
 
 # ---------------------------------------------------------------- sky shell
@@ -821,6 +830,7 @@ def main():
     a = ap.parse_args()
     build_sky()
     n = build_terrain(cell=a.cell)
+    build_lake()
     build_town()
     build_entities()
     M.ent("func_detail", DETAIL)

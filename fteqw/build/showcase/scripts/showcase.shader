@@ -4,26 +4,15 @@
 // and NAME_luma (fullbright/emissive), lit by the BSPX RGB+deluxe lightmap and realtime lights.
 
 //------------------------------------------------------------------ sky
-// Skybox from tools/gen_sky.py plus two scrolling, independently drifting cloud layers.
+// Skybox: Poly Haven CC0 HDRI "kiara_8_sunset" (real mountain range + sun), rotated onto the
+// map's sun yaw by tools/cc0_textures.py; below the horizon a mirrored calm lake continues
+// the map's own reflective lake out to the horizon.
 sky_dusk
 {
 	surfaceparm sky
 	surfaceparm noimpact
 	surfaceparm nolightmap
 	skyparms gfx/env/dusk 512 -
-	{
-		map textures/sky/clouds1.png
-		tcmod scale 2 2
-		tcmod scroll 0.006 0.002
-		blendfunc blend
-	}
-	{
-		map textures/sky/clouds2.png
-		tcmod scale 3.5 3.5
-		tcmod scroll -0.003 0.007
-		blendfunc blend
-		rgbgen const ( 1 0.92 0.85 )
-	}
 }
 
 //------------------------------------------------------------------ plaza water

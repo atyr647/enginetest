@@ -42,8 +42,8 @@ WARNING: entity at (1300 150 560) (info_shot) has targetname "sunset" which is n
     "sunlight_penumbra" was set to "1.200000" from map
 Embree_TraceInit: Embree version: 2.15.0
 Embree_TraceInit:
-	136 sky faces
-	16039 solid faces
+	168 sky faces
+	15929 solid faces
 	0 filtered faces
 	0 shadow-casting skip faces
 SetupLights: 45 initial lights
@@ -64,13 +64,13 @@ Final count: 45 lights 194 suns in use.
 0....1....2....3....4....5....6....7....8....9....
 Lighting Completed.
 
-lightdatasize: 483546
+lightdatasize: 480544
 Writing plaza.lit
 0 switchable light styles (32 max)
 Writing plaza.bsp as BSP version 29
-38.568 seconds elapsed
+20.954 seconds elapsed
 
 stats:
-0.079123 lights tested, 0.053835 hits per sample point
-9.567428 bounce lights tested, 6.636551 hits per sample point
+0.079505 lights tested, 0.054113 hits per sample point
+9.640261 bounce lights tested, 6.674673 hits per sample point
 0 empty lightmaps
