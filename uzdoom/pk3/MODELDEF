@@ -227,16 +227,6 @@ Model SC_SkyDome
 	FrameIndex SKYD A 0 0
 }
 
-Model SC_CloudDome
-{
-	Path "models"
-	Model 0 "clouddome.md3"
-	SurfaceSkin 0 0 "models/tex/clouds.png"
-	Scale 3.0 3.0 3.0
-	DONTCULLBACKFACES
-	FrameIndex CLOU A 0 0
-}
-
 Model SC_Banner
 {
 	Path "models"

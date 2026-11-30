@@ -557,35 +557,13 @@ class SC_Smoke : SC_Effect
 }
 
 // ---------------------------------------------------------------------------
-// sky: equirectangular panorama dome + slowly rotating translucent cloud dome,
+// sky: equirectangular photo panorama dome (CC0 HDRI, see CREDITS-CC0.md),
 // rendered through the map's SkyViewpoint portal
 // ---------------------------------------------------------------------------
-
-class SC_CloudDome : SC_Effect
-{
-	Default
-	{
-		+BRIGHT
-		+INTERPOLATEANGLES
-		RenderStyle "Translucent";
-		Alpha 1.0;
-	}
-	override void Tick()
-	{
-		Super.Tick();
-		A_SetAngle(angle + 0.012, SPF_INTERPOLATE);
-	}
-	States { Spawn: CLOU A -1; Stop; }
-}
 
 class SC_SkyDome : SC_Effect
 {
 	Default { +BRIGHT }
-	override void PostBeginPlay()
-	{
-		Super.PostBeginPlay();
-		Spawn("SC_CloudDome", pos);
-	}
 	States { Spawn: SKYD A -1; Stop; }
 }
 

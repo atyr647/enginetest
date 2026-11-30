@@ -1,3 +1,4 @@
 doomsday/build/
 __pycache__/
 *.pyc
+tools/cc0/.cache/
