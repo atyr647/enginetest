@@ -42,8 +42,8 @@ WARNING: entity at (1300 150 560) (info_shot) has targetname "sunset" which is n
     "sunlight_penumbra" was set to "1.200000" from map
 Embree_TraceInit: Embree version: 2.15.0
 Embree_TraceInit:
-	0 sky faces
-	15884 solid faces
+	136 sky faces
+	16040 solid faces
 	0 filtered faces
 	0 shadow-casting skip faces
 SetupLights: 45 initial lights
@@ -51,19 +51,7 @@ SetupLights: 45 after surface lights
 SetupLights: 45 after jittering
 using 65 suns for _sunlight2. total light: 75.000000 color: 127.500000 132.599991 216.750000
 using 65 suns for _sunlight3. total light: 18.000000 color: 140.250000 102.000000 89.250000
-WARNING: couldn't nudge light in solid at 0.000000 -612.000000 -78.000000
-WARNING: couldn't nudge light in solid at -142.000000 -540.000000 133.000000
-WARNING: couldn't nudge light in solid at 142.000000 -900.000000 133.000000
 WARNING: couldn't nudge light in solid at 702.000000 632.000000 211.000000
-WARNING: couldn't nudge light in solid at 910.000000 60.000000 133.000000
-WARNING: couldn't nudge light in solid at 200.000000 -930.000000 133.000000
-WARNING: couldn't nudge light in solid at 0.000000 40.000000 60.000000
-WARNING: couldn't nudge light in solid at 285.788391 205.000000 133.000000
-WARNING: couldn't nudge light in solid at 0.000000 370.000000 133.000000
-WARNING: couldn't nudge light in solid at -285.788391 205.000000 133.000000
-WARNING: couldn't nudge light in solid at -285.788391 -125.000000 133.000000
-WARNING: couldn't nudge light in solid at 0.000000 -290.000000 133.000000
-WARNING: couldn't nudge light in solid at 285.788391 -125.000000 133.000000
 --- EstimateLightVisibility ---
 0....1....2....3....4....5....6....7....8....9...
 Final count: 45 lights 194 suns in use.
@@ -76,13 +64,13 @@ Final count: 45 lights 194 suns in use.
 0....1....2....3....4....5....6....7....8....9....
 Lighting Completed.
 
-lightdatasize: 440122
+lightdatasize: 483546
 Writing plaza.lit
 0 switchable light styles (32 max)
 Writing plaza.bsp as BSP version 29
-17.556 seconds elapsed
+19.131 seconds elapsed
 
 stats:
-0.060194 lights tested, 0.040887 hits per sample point
-0.162831 bounce lights tested, 0.134205 hits per sample point
+0.079059 lights tested, 0.053816 hits per sample point
+9.565035 bounce lights tested, 6.635019 hits per sample point
 0 empty lightmaps

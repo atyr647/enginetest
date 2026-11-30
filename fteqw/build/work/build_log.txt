@@ -2,7 +2,7 @@
 === manifest ===
 
 === procedural map ===
-terrain brushes 2432, detail brushes 3478, world brushes 31, rtlights 22
+terrain brushes 2432, detail brushes 3518, world brushes 31, rtlights 22
 
 === procedural textures ===
 material cobble
@@ -47,7 +47,7 @@ model armillary   4251 verts  7212 tris   4 joints  120 frames
 model figure      2277 verts  3764 tris  12 joints   80 frames
 
 === qbsp texture wad ===
-wad: 0 textures -> /home/runner/work/enginetest/enginetest/fteqw/build/work/showcase.wad
+wad: 26 textures -> /home/runner/work/enginetest/enginetest/fteqw/build/work/showcase.wad
 
 === qbsp ===
 
@@ -62,7 +62,7 @@ Done. 0 warnings
 Done. 0 warnings
 
 === pk3 ===
--rw-rw-r-- 1 runner runner 20870181 Nov 30 02:02 /home/runner/work/enginetest/enginetest/fteqw/build/showcase.pk3
+-rw-rw-r-- 1 runner runner 22580577 Nov 30 02:06 /home/runner/work/enginetest/enginetest/fteqw/build/showcase.pk3
 
-=== done in 85s ===
+=== done in 79s ===
 run with: /home/runner/work/enginetest/enginetest/fteqw/run.sh

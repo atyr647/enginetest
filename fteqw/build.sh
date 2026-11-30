@@ -49,7 +49,7 @@ step "procedural map"
 
 if [[ $QUICK -eq 0 || ! -f "$G/textures/cobble.png" ]]; then
   step "procedural textures"
-  "$PY" "$HERE/tools/gen_textures.py" --out "$G" --qbsptex "$W/textures"
+  "$PY" "$HERE/tools/gen_textures.py" --out "$G" --qbsptex "$W"
 fi
 if [[ $QUICK -eq 0 || ! -f "$G/gfx/env/dusk_up.png" ]]; then
   step "procedural sky"
@@ -68,6 +68,7 @@ fi
 
 step "qbsp texture wad"
 "$PY" "$HERE/tools/make_wad.py" --src "$W/textures" --out "$W/showcase.wad"
+[[ $(stat -c %s "$W/showcase.wad") -gt 1024 ]] || { echo "texture wad is empty (no stand-ins in $W/textures)"; exit 1; }
 
 step "qbsp"
 ( cd "$W" && "$ERICW/qbsp" -notex -wadpath "$W" plaza.map plaza.bsp ) > "$W/qbsp.log" 2>&1 \

@@ -301,9 +301,13 @@ def lamp_post(x, y, rt=True, color=(1.0, 0.62, 0.30)):
     detail(box(x - 10, y - 10, 0, x + 10, y + 10, 12, IRON))
     detail(box(x - 4, y - 4, 12, x + 4, y + 4, 120, IRON))
     detail(box(x - 9, y - 9, 120, x + 9, y + 9, 124, IRON))
-    detail(box(x - 7, y - 7, 124, x + 7, y + 7, 142, T("glow", 32)))
+    # open lantern head: corner bars + a small glowing wick, so the light itself is in open air
+    for cx in (-7, 5):
+        for cy in (-7, 5):
+            detail(box(x + cx, y + cy, 124, x + cx + 2, y + cy + 2, 142, IRON))
+    detail(box(x - 2.5, y - 2.5, 124, x + 2.5, y + 2.5, 129, T("glow", 32)))
     detail(prism(ngon(x, y, 12, 4, math.pi / 4), 142, 150, IRON))
-    org = (x, y, 133)
+    org = (x, y, 135)
     light(org, 180, color, style=33, _dirt=-1,
           rt=dict(radius=380, color=color, scale=1.0, corona=0.5, coronascale=0.35) if rt else None)
     return org
@@ -396,8 +400,8 @@ def build_canal():
     for (a, b) in ((-640, -112), (112, 960)):
         bal(a, b, -828, -816)
     # torch under the bridge on the towpath wall
-    detail(box(-6, -604, -112, 6, -600, -84, IRON))
-    org = (0, -612, -78)
+    detail(box(-142, -604, -112, -130, -600, -84, IRON))
+    org = (-136, -612, -78)
     M.ent("misc_emitter", origin=org, effect="showcase.torchfire", count=1)
     light(org, 200, (1.0, 0.55, 0.25), style=33,
           rt=dict(radius=360, color=(1.0, 0.55, 0.25), scale=1.8, corona=0.4,
@@ -690,7 +694,7 @@ def build_plaza():
     M.ent("misc_model", origin=(fx, fy, 230), model="models/armillary.iqm", angle=0, scale=1.0)
     M.ent("misc_emitter", origin=(fx, fy, 112), effect="showcase.fountain", count=1)
     M.ent("misc_emitter", origin=(fx, fy, 26), effect="showcase.fountainmist", count=1)
-    light((fx, fy, 60), 150, (0.55, 0.80, 1.0), style=33, _dirt=-1,
+    light((fx, fy - 100, 34), 150, (0.55, 0.80, 1.0), style=33, _dirt=-1,
           rt=dict(radius=300, color=(0.45, 0.75, 1.0), scale=1.2, shadows=False))
 
     # lamp posts around the plaza

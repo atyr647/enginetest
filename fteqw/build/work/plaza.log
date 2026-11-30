@@ -3,8 +3,8 @@ Input file: plaza.map
 Output file: plaza.bsp
 
 ---- LoadMapFile ----
-        18949 faces
-         3509 brushes
+        19189 faces
+         3549 brushes
           112 entities
            22 unique texnames
          2806 texinfo
@@ -13,23 +13,23 @@ Opened WAD: /home/runner/work/enginetest/enginetest/fteqw/build/work/showcase.wa
 Processing hull 0...
 ---- Brush_LoadEntity ----
            31 brushes
-         3478 detail
-         5278 planes
+         3518 detail
+         5332 planes
 ---- CSGFaces ----
-        18949 brushfaces
-        17149 csgfaces
-        25160 mergedfaces
+        19189 brushfaces
+        17466 csgfaces
+        25795 mergedfaces
 ---- SolidBSP ----
-        14472 split nodes
+        14874 split nodes
            48 solid leafs
-         8856 empty leafs
+         9128 empty leafs
            51 water leafs
-         5518 detail leafs
+         5648 detail leafs
             0 detail illusionary leafs
             0 detail fence leafs
             0 illusionary visblocker leafs
-        45938 leaffaces
-        39477 nodefaces
+        47327 leaffaces
+        40656 nodefaces
 ---- Portalize ----
 *** WARNING 12: New portal was clipped away in CutNodePortals_r near (-40.000 412.999 384.000)
 *** WARNING 12: New portal was clipped away in CutNodePortals_r near (-378.506 295.050 24.000)
@@ -38,32 +38,32 @@ Processing hull 0...
 *** WARNING 12: New portal was clipped away in CutNodePortals_r near (487.890 -208.000 30.000)
 *** WARNING 12: New portal was clipped away in CutNodePortals_r near (415.038 -308.272 0.000)
 *** WARNING 12: New portal was clipped away in CutNodePortals_r near (-23.420 -356.683 184.813)
-        14425 vis leafs
-        14425 vis clusters
-        46401 vis portals
+        14827 vis leafs
+        14827 vis clusters
+        47789 vis portals
 ---- FillOutside ----
            70 outleafs
 ---- MergeAll ----
-        25351 mergefaces
+        25996 mergefaces
 ---- SolidBSP ----
-        10224 split nodes
+        10395 split nodes
           109 solid leafs
-         6106 empty leafs
+         6238 empty leafs
            50 water leafs
-         3960 detail leafs
+         3999 detail leafs
             0 detail illusionary leafs
             0 detail fence leafs
             0 illusionary visblocker leafs
-        36627 leaffaces
-        30493 nodefaces
+        37532 leaffaces
+        31129 nodefaces
 ---- Portalize ----
-         6156 vis leafs
+         6288 vis leafs
           114 vis clusters
           350 vis portals
 ---- Tjunc ----
-        19232 world edges
-        58257 edge points
-        23239 edges added by tjunctions
+        19509 world edges
+        59532 edge points
+        24123 edges added by tjunctions
             8 faces added by tjunctions
 ---- MakeFaceEdges ----
 ---- GrowRegions ----
@@ -139,45 +139,22 @@ Processing hull 2...
 *** WARNING 12: New portal was clipped away in CutNodePortals_r near (-317.551 584.388 160.255)
 *** WARNING 12: New portal was clipped away in CutNodePortals_r near (-427.138 584.396 160.255)
 *** WARNING 12: New portal was clipped away in CutNodePortals_r near (-465.447 274.535 24.000)
-*** WARNING 16: Texture sky_dusk not found
-*** WARNING 16: Texture rock not found
-*** WARNING 16: Texture dirt not found
-*** WARNING 16: Texture stonewall not found
-*** WARNING 16: Texture cobble not found
-*** WARNING 16: Texture flagstone not found
-*** WARNING 16: Texture *water_plaza not found
-*** WARNING 16: Texture plaster not found
-*** WARNING 16: Texture grass not found
-*** WARNING 16: Texture iron not found
-*** WARNING 16: Texture marble not found
-*** WARNING 16: Texture glow not found
-*** WARNING 16: Texture slate not found
-*** WARNING 16: Texture window not found
-*** WARNING 16: Texture timber not found
-*** WARNING 16: Texture rooftile not found
-*** WARNING 16: Texture planks not found
-*** WARNING 16: Texture bronze not found
-*** WARNING 16: Texture cloth_red not found
-*** WARNING 16: Texture cloth_blue not found
-*** WARNING 16: Texture cloth_green not found
-*** WARNING 16: Texture cloth_gold not found
-*** WARNING 16: Texture skip not found
 ---- WriteBSPFile ----
 Wrote plaza.bsp
-        13842 planes           276840
-        19823 vertexes         237876
-        10212 nodes            245088
-         2668 texinfo          106720
-        15884 faces            317680
-        32709 clipnodes        261672
-         6157 leafs            172396
-        19712 marksurfaces      39424
-        72070 surfedges        288280
-        36133 edges            144532
-           23 textures             96
+        13888 planes           277760
+        20305 vertexes         243660
+        10384 nodes            249216
+         2669 texinfo          106760
+        16202 faces            324040
+        32747 clipnodes        261976
+         6289 leafs            176092
+        20304 marksurfaces      40608
+        73790 surfedges        295160
+        36991 edges            147964
+           23 textures           1016
               lightdata             0
               visdata               0
-              entdata           11877
+              entdata           11884
 
-1.907 seconds elapsed
-Peak memory usage: 186551808 (177.9M)
+1.617 seconds elapsed
+Peak memory usage: 188076644 (179.4M)
