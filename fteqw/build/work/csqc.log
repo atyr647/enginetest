@@ -1,0 +1,11 @@
+FTEQCC: git-30-c781d13 (2025-09-26)
+Source file: progs.src
+outputfile: ../../build/showcase/csprogs.dat
+including ../fteextensions.qc
+including defs.qc
+including director.qc
+including world.qc
+including main.qc
+Writing ../../build/showcase/csprogs.dat
+Compile finished: ../../build/showcase/csprogs.dat (id format)
+Done. 0 warnings

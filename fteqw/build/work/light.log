@@ -1,0 +1,88 @@
+---- light / ericw-tools v0.18.1 ----
+extra 4x4 sampling enabled
+Raytracing backend: Embree
+running with 4 threads
+.lit colored light output requested on command line.
+BSPX colored light output requested on command line.
+.lux light directions output requested on command line.
+BSPX light directions output requested on command line.
+LoadBSPFile: 'plaza.bsp'
+BSP is version 29
+Loaded extended texinfo flags from plaza.texinfo
+--- LoadEntities ---
+WARNING: entity at (-420 -520 120) (info_shot) has targetname "plaza" which is not targetted by anything.
+WARNING: entity at (-180 -740 -125) (info_shot) has targetname "water" which is not targetted by anything.
+WARNING: entity at (260 -700 -120) (info_shot) has targetname "bridge" which is not targetted by anything.
+WARNING: entity at (-690 -300 290) (info_shot) has targetname "wallwalk" which is not targetted by anything.
+WARNING: entity at (-120 560 110) (info_shot) has targetname "arcade" which is not targetted by anything.
+WARNING: entity at (-200 -1100 640) (info_shot) has targetname "overview" which is not targetted by anything.
+WARNING: entity at (150 -200 90) (info_shot) has targetname "fountain" which is not targetted by anything.
+WARNING: entity at (1300 150 560) (info_shot) has targetname "sunset" which is not targetted by anything.
+111 entities read, 45 are lights.
+--- OptionsSummary ---
+    "light" was set to "6.000000" from map
+    "minlight_color" was set to "153 165.75 255" from map
+    "dirt" was set to "1" from map
+    "dirtscale" was set to "1.600000" from map
+    "dirtgain" was set to "0.800000" from map
+    "minlight_dirt" was set to "1" from map
+    "phong" was set to "1" from map
+    "bounce" was set to "1" from map
+    "bouncescale" was set to "1.200000" from map
+    "bouncecolorscale" was set to "0.600000" from map
+    "sunlight" was set to "300.000000" from map
+    "sunlight_color" was set to "255 153 86.7" from map
+    "sunlight2" was set to "75.000000" from map
+    "sunlight2_color" was set to "127.5 132.6 216.75" from map
+    "sunlight3" was set to "18.000000" from map
+    "sunlight3_color" was set to "140.25 102 89.25" from map
+    "sunlight_dirt" was set to "1.000000" from map
+    "sunlight2_dirt" was set to "1.000000" from map
+    "sunlight_mangle" was set to "0.928123 0.337809 -0.156434" from map
+    "sunlight_penumbra" was set to "1.200000" from map
+Embree_TraceInit: Embree version: 2.15.0
+Embree_TraceInit:
+	0 sky faces
+	15884 solid faces
+	0 filtered faces
+	0 shadow-casting skip faces
+SetupLights: 45 initial lights
+SetupLights: 45 after surface lights
+SetupLights: 45 after jittering
+using 65 suns for _sunlight2. total light: 75.000000 color: 127.500000 132.599991 216.750000
+using 65 suns for _sunlight3. total light: 18.000000 color: 140.250000 102.000000 89.250000
+WARNING: couldn't nudge light in solid at 0.000000 -612.000000 -78.000000
+WARNING: couldn't nudge light in solid at -142.000000 -540.000000 133.000000
+WARNING: couldn't nudge light in solid at 142.000000 -900.000000 133.000000
+WARNING: couldn't nudge light in solid at 702.000000 632.000000 211.000000
+WARNING: couldn't nudge light in solid at 910.000000 60.000000 133.000000
+WARNING: couldn't nudge light in solid at 200.000000 -930.000000 133.000000
+WARNING: couldn't nudge light in solid at 0.000000 40.000000 60.000000
+WARNING: couldn't nudge light in solid at 285.788391 205.000000 133.000000
+WARNING: couldn't nudge light in solid at 0.000000 370.000000 133.000000
+WARNING: couldn't nudge light in solid at -285.788391 205.000000 133.000000
+WARNING: couldn't nudge light in solid at -285.788391 -125.000000 133.000000
+WARNING: couldn't nudge light in solid at 0.000000 -290.000000 133.000000
+WARNING: couldn't nudge light in solid at 285.788391 -125.000000 133.000000
+--- EstimateLightVisibility ---
+0....1....2....3....4....5....6....7....8....9...
+Final count: 45 lights 194 suns in use.
+--- SetupDirt ---
+       48 dirtmap vectors
+--- LightWorld ---
+--- MakeTextureColors ---
+--- MakeBounceLights ---
+0....1....2....3....4....5....6....7....8....9....
+0....1....2....3....4....5....6....7....8....9....
+Lighting Completed.
+
+lightdatasize: 440122
+Writing plaza.lit
+0 switchable light styles (32 max)
+Writing plaza.bsp as BSP version 29
+17.556 seconds elapsed
+
+stats:
+0.060194 lights tested, 0.040887 hits per sample point
+0.162831 bounce lights tested, 0.134205 hits per sample point
+0 empty lightmaps

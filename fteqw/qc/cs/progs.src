@@ -1,0 +1,9 @@
+../../build/showcase/csprogs.dat
+#define CSQC
+#includelist
+../fteextensions.qc
+defs.qc
+director.qc
+world.qc
+main.qc
+#endlist

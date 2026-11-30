@@ -1,0 +1,7 @@
+// Retro / high-fidelity toggle (R) and flythrough (F).
+alias sc_retro_on "sc_retro 1; gl_tonemap 5; gl_texture_filter 0; gl_bloom 0; gl_ssao 0; gl_fxaa 0; alias sc_retro_toggle sc_retro_off"
+alias sc_retro_off "sc_retro 0; gl_tonemap 1; gl_texture_filter 6; gl_bloom 1; gl_ssao 2; alias sc_retro_toggle sc_retro_on"
+alias sc_retro_toggle sc_retro_on
+defaultbind R sc_retro_toggle
+alias sc_flythrough "sc_fly 1"
+defaultbind F sc_flythrough

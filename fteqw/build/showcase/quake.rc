@@ -1,0 +1,5 @@
+// startup script for the standalone showcase game dir
+exec default.cfg
+exec config.cfg
+exec autoexec.cfg
+stuffcmds

@@ -1,0 +1,15 @@
+diff --git a/doomsday/apps/client/src/unix/joystick.cpp b/doomsday/apps/client/src/unix/joystick.cpp
+index f5e7c3f..24b343e 100644
+--- a/doomsday/apps/client/src/unix/joystick.cpp
++++ b/doomsday/apps/client/src/unix/joystick.cpp
+@@ -233,7 +233,9 @@ void Joystick_GetState(joystate_t *state)
+ de::String Joystick_Name()
+ {
+ #ifndef DENG_NO_SDL
+-    return SDL_JoystickName(joy);
++    if (!joy) return "";
++    const char *name = SDL_JoystickName(joy);
++    return name ? name : "";
+ #else
+     return "";
+ #endif

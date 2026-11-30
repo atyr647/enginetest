@@ -1,0 +1,38 @@
+// UZDoom showcase map definition (neutral engine benchmark scene).
+
+DoomEdNums
+{
+	9890 = SC_ZDRayInfo
+	21000 = SC_Torch
+	21001 = SC_Brazier
+	21002 = SC_Lantern
+	21004 = SC_Stall
+	21005 = SC_Crate
+	21006 = SC_Barrel
+	21007 = SC_Sack
+	21008 = SC_Banner
+	21009 = SC_Bunting
+	21010 = SC_LanternString
+	21011 = SC_Armillary
+	21012 = SC_Figure
+	21013 = SC_Cypress
+	21014 = SC_Oak
+	21015 = SC_FountainSpray
+	21016 = SC_FireflySwarm
+	21017 = SC_Smoke
+	21018 = SC_SkyDome
+	21019 = SC_LampPost
+}
+
+GameInfo
+{
+	AddEventHandlers = "SC_Director"
+}
+
+map SHOW01 "UZDoom showcase: hilltop market plaza at dusk"
+{
+	sky1 = "SCSKY", 0
+	music = ""
+	NoIntermission
+	SmoothLighting
+}

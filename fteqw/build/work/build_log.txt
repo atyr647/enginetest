@@ -1,0 +1,68 @@
+
+=== manifest ===
+
+=== procedural map ===
+terrain brushes 2432, detail brushes 3478, world brushes 31, rtlights 22
+
+=== procedural textures ===
+material cobble
+material flagstone
+material stonewall
+material plaster
+material timber
+material planks
+material rooftile
+material slate
+material grass
+material rock
+material dirt
+material cloth_red
+material cloth_blue
+material cloth_green
+material cloth_gold
+material iron
+material marble
+material window
+material water_plaza
+material glow
+material bronze
+
+=== procedural sky ===
+sky face rt
+sky face bk
+sky face lf
+sky face ft
+sky face up
+sky face dn
+
+=== procedural particle sprites ===
+particle sprites -> /home/runner/work/enginetest/enginetest/fteqw/build/showcase/textures/particles
+
+=== procedural IQM models ===
+model barrel      1131 verts  1736 tris   1 joints    0 frames
+model lantern      440 verts   710 tris   1 joints    0 frames
+model banner       949 verts  1612 tris  22 joints   64 frames
+model tree        3314 verts  2192 tris  11 joints   60 frames
+model armillary   4251 verts  7212 tris   4 joints  120 frames
+model figure      2277 verts  3764 tris  12 joints   80 frames
+
+=== qbsp texture wad ===
+wad: 0 textures -> /home/runner/work/enginetest/enginetest/fteqw/build/work/showcase.wad
+
+=== qbsp ===
+
+=== vis ===
+
+=== light (bounce + dirt + phong, BSPX RGB + deluxe) ===
+
+=== game data (cfg, shaders, particles, glsl) ===
+
+=== QuakeC ===
+Done. 0 warnings
+Done. 0 warnings
+
+=== pk3 ===
+-rw-rw-r-- 1 runner runner 20870181 Nov 30 02:02 /home/runner/work/enginetest/enginetest/fteqw/build/showcase.pk3
+
+=== done in 85s ===
+run with: /home/runner/work/enginetest/enginetest/fteqw/run.sh

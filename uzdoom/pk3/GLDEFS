@@ -1,0 +1,47 @@
+// UZDoom showcase: materials, texture shaders and post-processing chain.
+
+#include "GLDEFS.materials"
+
+// animated, distorted water surface (used on the fountain's reflective floor
+// and the canal's translucent swimmable 3D floor)
+HardwareShader Texture "WATER"
+{
+	Shader "shaders/water.fp"
+	Speed 1.0
+}
+
+// Light shafts from the setting sun (screen-space radial blur of bright sky
+// pixels, positioned by the ZScript camera director). Runs on the HDR scene
+// before bloom so bloom picks the shafts up.
+HardwareShader PostProcess beforebloom
+{
+	Name "SCRays"
+	Shader "shaders/rays.fp" 330
+	Uniform vec2 sunPos
+	Uniform float sunVis
+	Uniform float strength = cvar sc_rays
+	Enabled
+}
+
+// Retro mode, part 1: point-sampled low resolution + ordered dither, placed
+// before tonemapping so the engine's palette tonemap (gl_tonemap 5) quantises
+// the dithered result to the 256 colour palette.
+HardwareShader PostProcess beforebloom
+{
+	Name "SCRetroPix"
+	Shader "shaders/retropix.fp" 330
+	Uniform float retro = cvar sc_retro
+	Uniform float retroheight = cvar sc_retro_height
+	Enabled
+}
+
+// Cinematic grade for the high-fidelity mode: split toning, gentle S-curve,
+// chromatic fringe, vignette and film grain.
+HardwareShader PostProcess scene
+{
+	Name "SCGrade"
+	Shader "shaders/grade.fp" 330
+	Uniform float grade = cvar sc_grade
+	Uniform float retro = cvar sc_retro
+	Enabled
+}

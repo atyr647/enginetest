@@ -1,0 +1,6 @@
+../../build/showcase/progs.dat
+#define NQSSQC
+#includelist
+../fteextensions.qc
+server.qc
+#endlist

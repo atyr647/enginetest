@@ -1,0 +1,7 @@
+// showcase controls
+server noarchive int sc_view = -1;          // fixed screenshot view index (-1 = player view)
+server noarchive int sc_fly = 0;            // 1 = run the scripted flythrough camera
+user noarchive int sc_retro = 0;            // 1 = retro look (see KEYCONF aliases)
+user noarchive float sc_retro_height = 200; // virtual vertical resolution in retro mode
+user noarchive float sc_grade = 1.0;        // cinematic grade strength
+user noarchive float sc_rays = 1.0;         // sun shaft strength
